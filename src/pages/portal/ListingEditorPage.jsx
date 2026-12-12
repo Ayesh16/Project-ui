@@ -6,6 +6,7 @@ import ListingForm from './ListingForm.jsx';
 import PhotoManager from './PhotoManager.jsx';
 import ListingActions from './ListingActions.jsx';
 import ModerationNote from './ModerationNote.jsx';
+import ExpiryNote from './ExpiryNote.jsx';
 import { useProperty } from '../../hooks/useProperties.js';
 import { useCreateListing, useListingAction, useUpdateListing } from '../../hooks/usePortal.js';
 import { useDocumentTitle } from '../../hooks/useDocumentTitle.js';
@@ -149,6 +150,7 @@ function Editor({ property }) {
       )}
       <ModerationNote property={property} />
       <StatusNotice property={property} />
+      <ExpiryNote property={property} />
       <ListingActions property={property} afterDelete="/portal" />
 
       <div className="editor__layout">
@@ -187,7 +189,7 @@ function StatusNotice({ property }) {
     submitted: 'Waiting for review. Editing is locked so our team checks exactly what you sent. We usually review within one working day.',
     under_review: 'Our team is reviewing this listing now. Editing is locked until they finish.',
     sold: 'Marked as sold. It is no longer shown on the site.',
-    expired: 'This listing has expired and is no longer shown on the site.',
+    // Expired listings are explained by ExpiryNote, with the date and what to do.
   }[property.status];
   return text ? <p className="alert alert--info">{text}</p> : null;
 }

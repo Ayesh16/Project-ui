@@ -42,5 +42,12 @@ export function istDate(daysFromToday = 0, now = Date.now()) {
   return new Date(now + 5.5 * 3600_000 + daysFromToday * 86_400_000).toISOString().slice(0, 10);
 }
 
+// Whole days from now until `iso`, rounded up: 0 once it has passed.
+// "Expires in 1 day" should still show with a few hours left.
+export function daysUntil(iso, now = Date.now()) {
+  if (!iso) return null;
+  return Math.max(0, Math.ceil((new Date(iso).getTime() - now) / 86_400_000));
+}
+
 // Looks up a display label, falling back to the raw value.
 export const label = (labels, key) => labels[key] ?? key;

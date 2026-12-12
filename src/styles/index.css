@@ -332,6 +332,13 @@ legend { font-weight: 600; font-size: 0.9rem; margin-bottom: 4px; padding: 0; }
 .pstatus--changes_requested { background: #fff6e0; color: #8a5a00; }
 .pstatus--approved { background: var(--color-success-bg); color: #05603a; }
 .pstatus--rejected, .pstatus--removed { background: var(--color-danger-bg); color: var(--color-danger); }
+.pstatus--expired { background: #fff6e0; color: #8a5a00; }
+
+/* Expiry reminder on the owner's listings: amber, like "changes requested",
+   because the owner has something to do. */
+.alert--warning { background: #fff6e0; color: #8a5a00; }
+.expiry-note { margin: 8px 0 4px; }
+.expiry-note p { margin: 2px 0 0; }
 
 .listing-rows { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
 .listing-row { display: grid; grid-template-columns: 96px 1fr; gap: 14px; background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius); padding: 14px; }

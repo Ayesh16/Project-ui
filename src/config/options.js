@@ -145,3 +145,8 @@ export const IMAGE_RULES = {
 export const EDITABLE_STATUSES = ['draft', 'changes_requested', 'approved', 'paused'];
 // Editing these sends the listing back to moderation (FR-048).
 export const LIVE_STATUSES = ['approved', 'paused'];
+
+// Listing validity (LISTING_VALIDITY_DAYS and RENEWAL_WINDOW_DAYS in the
+// server's config/property.js): live for 90 days, renewable in the last 7.
+export const LISTING_VALIDITY_DAYS = 90;
+export const RENEWAL_WINDOW_DAYS = 7;

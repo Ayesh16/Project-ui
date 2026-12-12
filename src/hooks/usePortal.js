@@ -49,7 +49,7 @@ export function useUpdateListing(id) {
   });
 }
 
-// action: 'submit' | 'pause' | 'resume' | 'mark-sold'
+// action: 'submit' | 'pause' | 'resume' | 'mark-sold' | 'renew'
 export function useListingAction() {
   const saved = useListingSaved();
   return useMutation({

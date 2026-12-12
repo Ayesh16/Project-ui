@@ -3,6 +3,7 @@ import Pagination from '../../components/Pagination.jsx';
 import { EmptyState, ErrorState, Loading } from '../../components/States.jsx';
 import ListingActions from './ListingActions.jsx';
 import ModerationNote from './ModerationNote.jsx';
+import ExpiryNote from './ExpiryNote.jsx';
 import { useMyListings } from '../../hooks/usePortal.js';
 import { useDocumentTitle } from '../../hooks/useDocumentTitle.js';
 import { PROPERTY_STATUS_LABELS } from '../../config/options.js';
@@ -15,6 +16,7 @@ const FILTERS = [
   ['changes_requested', 'Changes requested'],
   ['approved', 'Live'],
   ['paused', 'Paused'],
+  ['expired', 'Expired'],
   ['sold', 'Sold'],
 ];
 
@@ -92,8 +94,8 @@ function ListingRow({ property: p }) {
           {[place, p.price && formatPriceShort(p.price), `${p.images?.length ?? 0} photo${p.images?.length === 1 ? '' : 's'}`]
             .filter(Boolean).join(' · ')}
         </p>
-        {p.status === 'approved' && p.expiresAt && <p className="small muted">Live until {formatDate(p.expiresAt)}</p>}
         <ModerationNote property={p} />
+        <ExpiryNote property={p} />
         <div className="listing-row__links">
           <Link to={`/portal/listings/${p.id}`}>Edit</Link>
           <Link to={`/properties/${p.id}`} state={{ from: '/portal', backLabel: 'Back to my listings' }}>
