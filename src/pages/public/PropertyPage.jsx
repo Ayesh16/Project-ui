@@ -18,7 +18,9 @@ export default function PropertyPage() {
   useDocumentTitle(property?.title ?? 'Property');
 
   // FR-016: back to the exact search the buyer came from, if any.
+  // The portal's "Preview" links pass their own label ("Back to editor").
   const backTo = location.state?.from ?? '/properties';
+  const backLabel = location.state?.backLabel ?? 'Back to results';
 
   if (isPending) return <Loading />;
   if (error?.status === 404 || error?.code === 'INVALID_ID') {
@@ -37,7 +39,7 @@ export default function PropertyPage() {
 
   return (
     <div className="container property">
-      <Link className="back-link" to={backTo}>← Back to results</Link>
+      <Link className="back-link" to={backTo}>← {backLabel}</Link>
 
       {/* The owner previewing their own listing sees its real status (FR-026, FR-045). */}
       {!isLive && (

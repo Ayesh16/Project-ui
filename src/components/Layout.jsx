@@ -69,7 +69,7 @@ function Header() {
 
         <nav id="main-nav" className={`header__nav ${menuOpen ? 'is-open' : ''}`} aria-label="Main">
           <NavLink to="/properties">Buy property</NavLink>
-          <NavLink to={isLister ? '/portal' : '/register?role=owner'}>List your property</NavLink>
+          <NavLink to={isLister ? '/portal/listings/new' : '/register?role=owner'}>List your property</NavLink>
 
           <div className="header__account">
             {user ? (

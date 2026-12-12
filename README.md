@@ -1,6 +1,6 @@
-# EstateHub – Customer Web
+# EstateHub â€“ Customer Web
 
-React + Vite site for buyers, plus the owner/agent portal (role-separated routes under `/portal`, coming next).
+React + Vite site for buyers, plus the owner/agent portal under `/portal` (create and edit listings, photos, submit for review, enquiry inbox).
 
 ## Getting started
 
@@ -18,7 +18,7 @@ npm run dev              # http://localhost:5173
 ```
 
 Sample logins (printed by `dev:memory`): buyer `priya@example.com` / `password123`,
-owner `owner@example.com` / `password123`.
+owner `owner@example.com` / `password123` (opens the portal), agent `agent@example.com` / `password123`.
 
 `.env` is optional: `VITE_API_URL` defaults to `/api/v1`, which the Vite dev server proxies to
 `http://localhost:4000` (set `API_PROXY_TARGET` to point it elsewhere).
@@ -37,17 +37,17 @@ src/
   main.jsx            providers: React Query cache + router
   App.jsx             all routes
   services/api.js     fetch wrapper: one response format, ApiError
-  hooks/              data hooks (React Query): useAuth, useProperties, useFavourites, useEnquiries
-  config/options.js   display labels for API values, cities, price steps
-  utils/format.js     ₹ lakh/crore, areas, India-time dates
+  hooks/              data hooks (React Query): useAuth, useProperties, useFavourites, useEnquiries, usePortal
+  config/options.js   display labels for API values, cities, price steps, listing rules mirrored from the API
+  utils/format.js     â‚¹ lakh/crore, areas, India-time dates
   components/         Layout, PropertyCard, FavouriteButton, Field, RequireAuth, States, Pagination
   sections/           larger page parts: Gallery, EnquiryForm
   pages/
     public/   home, search, property detail, 404
     auth/     login, register
     account/  buyer dashboard: favourites, enquiries, profile
-    portal/   owner/agent portal (placeholder)
-  styles/index.css    brand tokens (BRD §11) and all styles, mobile first
+    portal/   owner/agent portal: listings, editor (form, photos, submit), enquiry inbox
+  styles/index.css    brand tokens (BRD Â§11) and all styles, mobile first
 ```
 
 **Server data lives in React Query's cache, not in component state.** The logged-in user is the
@@ -55,3 +55,7 @@ cached answer to `GET /auth/me`; search results are cached per filter combinatio
 
 **The URL is the source of truth for search filters**, so results can be bookmarked and shared,
 and Back returns to the same results (FR-016).
+
+**The portal edits the same cached listing the public page shows** (`['properties','detail',id]`),
+so after saving, the editor and its "Preview" agree without re-fetching. Listing rules (required
+fields, photo limits) are copied in `config/options.js` only to warn early; the API enforces them.

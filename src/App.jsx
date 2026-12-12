@@ -11,7 +11,10 @@ import AccountLayout from './pages/account/AccountLayout.jsx';
 import FavouritesPage from './pages/account/FavouritesPage.jsx';
 import EnquiriesPage from './pages/account/EnquiriesPage.jsx';
 import ProfilePage from './pages/account/ProfilePage.jsx';
-import PortalPage from './pages/portal/PortalPage.jsx';
+import PortalLayout from './pages/portal/PortalLayout.jsx';
+import ListingsPage from './pages/portal/ListingsPage.jsx';
+import ListingEditorPage from './pages/portal/ListingEditorPage.jsx';
+import InboxPage from './pages/portal/InboxPage.jsx';
 import { useAuth } from './hooks/useAuth.js';
 import { PERMISSIONS } from './config/options.js';
 
@@ -41,8 +44,20 @@ export default function App() {
           </Route>
         </Route>
 
+        {/* Owner/agent portal. The editor serves both "new" and ":id": a fixed
+            segment like "new" always wins over a parameter in React Router. */}
         <Route element={<RequireAuth permission={PERMISSIONS.PROPERTY_MANAGE_OWN} />}>
-          <Route path="portal/*" element={<PortalPage />} />
+          <Route path="portal" element={<PortalLayout />}>
+            <Route index element={<ListingsPage />} />
+            <Route element={<RequireAuth permission={PERMISSIONS.PROPERTY_CREATE} />}>
+              <Route path="listings/new" element={<ListingEditorPage />} />
+            </Route>
+            <Route path="listings/:id" element={<ListingEditorPage />} />
+            <Route element={<RequireAuth permission={PERMISSIONS.ENQUIRY_MANAGE_RECEIVED} />}>
+              <Route path="enquiries" element={<InboxPage />} />
+            </Route>
+            <Route path="profile" element={<ProfilePage />} />
+          </Route>
         </Route>
 
         <Route path="*" element={<NotFoundPage />} />

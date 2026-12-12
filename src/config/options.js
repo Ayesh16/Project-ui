@@ -84,9 +84,64 @@ export const PROPERTY_STATUS_LABELS = {
   removed: 'Removed',
 };
 
+// How the lister sees the same enquiry statuses.
+export const LISTER_ENQUIRY_STATUS_LABELS = {
+  new: 'New',
+  contacted: 'Contacted',
+  closed: 'Closed',
+};
+
 export const PERMISSIONS = {
   FAVOURITE_MANAGE: 'favourite:manage',
   ENQUIRY_CREATE: 'enquiry:create',
   ENQUIRY_VIEW_OWN: 'enquiry:view_own',
+  PROPERTY_CREATE: 'property:create',
   PROPERTY_MANAGE_OWN: 'property:manage_own',
+  ENQUIRY_MANAGE_RECEIVED: 'enquiry:manage_received',
 };
+
+// ── Listing rules: keep in step with estatehub-server/src/config/property.js ──
+// The server enforces all of these. The copies here only let the form warn
+// early (wrong file type, missing fields) instead of after a round trip.
+
+// Which specifications each category asks for, in display order...
+export const SPECS_BY_CATEGORY = {
+  apartment: ['bedrooms', 'bathrooms', 'builtUpArea', 'floor', 'totalFloors', 'facing', 'furnishing', 'ageYears'],
+  independent_house: ['bedrooms', 'bathrooms', 'builtUpArea', 'plotArea', 'totalFloors', 'facing', 'furnishing', 'ageYears'],
+  villa: ['bedrooms', 'bathrooms', 'builtUpArea', 'plotArea', 'totalFloors', 'facing', 'furnishing', 'ageYears'],
+  plot: ['plotArea', 'facing'],
+  commercial: ['builtUpArea', 'floor', 'totalFloors', 'facing', 'furnishing', 'ageYears'],
+};
+
+// ...and which of those must be filled in before submitting (REQUIRED_SPECS).
+export const REQUIRED_SPECS = {
+  apartment: ['bedrooms', 'bathrooms', 'builtUpArea'],
+  independent_house: ['bedrooms', 'bathrooms', 'builtUpArea', 'plotArea'],
+  villa: ['bedrooms', 'bathrooms', 'builtUpArea', 'plotArea'],
+  plot: ['plotArea'],
+  commercial: ['builtUpArea'],
+};
+
+export const SPEC_LABELS = {
+  bedrooms: 'Bedrooms',
+  bathrooms: 'Bathrooms',
+  builtUpArea: 'Built-up area (sq ft)',
+  plotArea: 'Plot area (sq ft)',
+  floor: 'Floor (0 = ground)',
+  totalFloors: 'Total floors',
+  facing: 'Facing',
+  furnishing: 'Furnishing',
+  ageYears: 'Age of property (years)',
+};
+
+export const IMAGE_RULES = {
+  allowedTypes: ['image/jpeg', 'image/png', 'image/webp'],
+  maxFileBytes: 5 * 1024 * 1024,
+  maxFilesPerRequest: 10,
+  maxImagesPerProperty: 20,
+};
+
+// Statuses in which the owner may edit (EDITABLE_STATUSES in listingWorkflow.js).
+export const EDITABLE_STATUSES = ['draft', 'changes_requested', 'approved', 'paused'];
+// Editing these sends the listing back to moderation (FR-048).
+export const LIVE_STATUSES = ['approved', 'paused'];

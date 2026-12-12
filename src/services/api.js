@@ -38,9 +38,14 @@ export function toQueryString(params = {}) {
 /**
  * api('/properties', { query: { city: 'Chennai' } })  → { data, meta }
  * api('/auth/login', { method: 'POST', body: { email, password } })
+ * api('/properties/1/images', { method: 'POST', body: formData })   (file upload)
  * Throws ApiError for any failure.
  */
 export async function api(path, { method = 'GET', body, query } = {}) {
+  // File uploads are sent as FormData (multipart/form-data). Do NOT set the
+  // Content-Type yourself for those: the browser adds it together with the
+  // "boundary" string that separates the parts, which only it knows.
+  const isForm = body instanceof FormData;
   let res;
   try {
     res = await fetch(`${BASE_URL}${path}${toQueryString(query)}`, {
@@ -48,8 +53,8 @@ export async function api(path, { method = 'GET', body, query } = {}) {
       // Send and accept the httpOnly login cookie. JavaScript can never read
       // that cookie (which protects it from XSS); the browser just attaches it.
       credentials: 'include',
-      headers: body ? { 'Content-Type': 'application/json' } : undefined,
-      body: body ? JSON.stringify(body) : undefined,
+      headers: body && !isForm ? { 'Content-Type': 'application/json' } : undefined,
+      body: isForm ? body : body ? JSON.stringify(body) : undefined,
     });
   } catch {
     // fetch() only throws when no response arrived at all (offline, server down).
