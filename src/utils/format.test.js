@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatArea, formatCalendarDate, formatPrice, formatPriceShort, istDate } from './format.js';
+import { formatArea, formatCalendarDate, formatPrice, formatPriceShort, istDate, timeAgo } from './format.js';
 import { ApiError, toQueryString } from '../services/api.js';
 
 describe('prices', () => {
@@ -53,5 +53,20 @@ describe('query strings', () => {
   it('skips empty values', () => {
     expect(toQueryString({ city: 'Chennai', category: '', page: 2, q: undefined })).toBe('?city=Chennai&page=2');
     expect(toQueryString({})).toBe('');
+  });
+});
+
+describe('timeAgo', () => {
+  const now = Date.parse('2026-12-13T12:00:00Z');
+  const ago = (ms) => new Date(now - ms).toISOString();
+  it('describes recent times by age', () => {
+    expect(timeAgo(ago(20_000), now)).toBe('just now');
+    expect(timeAgo(ago(5 * 60_000), now)).toBe('5 min ago');
+    expect(timeAgo(ago(3 * 3600_000), now)).toBe('3 h ago');
+    expect(timeAgo(ago(86_400_000), now)).toBe('1 day ago');
+    expect(timeAgo(ago(3 * 86_400_000), now)).toBe('3 days ago');
+  });
+  it('shows the date after a week', () => {
+    expect(timeAgo(ago(10 * 86_400_000), now)).toBe('3 Dec 2026');
   });
 });

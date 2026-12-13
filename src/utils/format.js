@@ -49,5 +49,19 @@ export function daysUntil(iso, now = Date.now()) {
   return Math.max(0, Math.ceil((new Date(iso).getTime() - now) / 86_400_000));
 }
 
+// "just now", "5 min ago", "3 h ago", "2 days ago", then the date.
+// Recent things are easier to judge by age; older ones by their date.
+export function timeAgo(iso, now = Date.now()) {
+  if (!iso) return '';
+  const minutes = Math.floor((now - new Date(iso).getTime()) / 60_000);
+  if (minutes < 1) return 'just now';
+  if (minutes < 60) return `${minutes} min ago`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return `${hours} h ago`;
+  const days = Math.floor(hours / 24);
+  if (days < 7) return `${days} day${days === 1 ? '' : 's'} ago`;
+  return formatDate(iso);
+}
+
 // Looks up a display label, falling back to the raw value.
 export const label = (labels, key) => labels[key] ?? key;

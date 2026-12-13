@@ -13,6 +13,7 @@ import AccountLayout from './pages/account/AccountLayout.jsx';
 import FavouritesPage from './pages/account/FavouritesPage.jsx';
 import EnquiriesPage from './pages/account/EnquiriesPage.jsx';
 import ProfilePage from './pages/account/ProfilePage.jsx';
+import NotificationsPage from './pages/account/NotificationsPage.jsx';
 import PortalLayout from './pages/portal/PortalLayout.jsx';
 import ListingsPage from './pages/portal/ListingsPage.jsx';
 import ListingEditorPage from './pages/portal/ListingEditorPage.jsx';
@@ -36,6 +37,7 @@ export default function App() {
         <Route path="reset-password" element={<ResetPasswordPage />} />
 
         <Route element={<RequireAuth />}>
+          <Route path="notifications" element={<NotificationsPage />} />
           <Route path="account" element={<AccountLayout />}>
             <Route index element={<AccountHome />} />
             <Route element={<RequireAuth permission={PERMISSIONS.FAVOURITE_MANAGE} />}>

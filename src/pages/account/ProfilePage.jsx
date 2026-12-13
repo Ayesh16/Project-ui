@@ -9,15 +9,19 @@ export default function ProfilePage() {
   useDocumentTitle('Profile');
   const { user } = useAuth();
   const update = useUpdateProfile();
-  const [form, setForm] = useState({ name: user.name, phone: user.phone ?? '' });
+  const [form, setForm] = useState({
+    name: user.name,
+    phone: user.phone ?? '',
+    emailNotifications: user.emailNotifications !== false,
+  });
   const set = (key) => (e) => {
     update.reset(); // hide the old "Saved" message once they edit again
-    setForm({ ...form, [key]: e.target.value });
+    setForm({ ...form, [key]: e.target.type === 'checkbox' ? e.target.checked : e.target.value });
   };
 
   function onSubmit(e) {
     e.preventDefault();
-    update.mutate({ name: form.name, phone: form.phone || null }); // null removes the phone
+    update.mutate({ name: form.name, phone: form.phone || null, emailNotifications: form.emailNotifications }); // null removes the phone
   }
 
   const errors = update.error?.fieldErrors() ?? {};
@@ -34,6 +38,16 @@ export default function ProfilePage() {
       <Field label="Mobile number" error={errors.phone}>
         {(props) => <input {...props} type="tel" autoComplete="tel" value={form.phone} onChange={set('phone')} />}
       </Field>
+
+      <label className="checkbox">
+        <input type="checkbox" checked={form.emailNotifications} onChange={set('emailNotifications')} />
+        <span>
+          Email me about my listings and enquiries
+          <span className="field__hint">
+            You'll always see notifications on the website, and we'll always email you about your account, such as password resets.
+          </span>
+        </span>
+      </label>
 
       {update.error && !Object.keys(errors).length && <FormError error={update.error} />}
       {update.isSuccess && <p className="alert alert--success" role="status">Your profile has been saved.</p>}

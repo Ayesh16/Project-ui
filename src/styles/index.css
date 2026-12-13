@@ -87,11 +87,32 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .header__nav a.active { color: var(--color-teal-dark); }
 .header__account { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 
+/* Notification bell: icon + word on phones (inside the menu), icon only on desktop. */
+.header__nav a.bell { display: inline-flex; align-items: center; gap: 8px; position: relative; }
+.bell__count { display: inline-block; min-width: 20px; padding: 1px 6px; border-radius: 999px; background: var(--color-danger); color: var(--color-white); font-size: 0.75rem; font-weight: 700; line-height: 1.4; text-align: center; }
+.header__menu-btn .bell__count { margin-left: 6px; }
+
 @media (min-width: 900px) {
   .header__menu-btn { display: none; }
   .header__nav, .header__nav.is-open { display: flex; flex-direction: row; align-items: center; width: auto; gap: 24px; padding: 0; }
   .header__account { margin-left: 16px; }
+  .bell__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .header__nav a.bell { margin-right: 8px; }
+  .header__nav a.bell .bell__count { position: absolute; top: 0; right: -12px; }
 }
+
+/* Notifications page */
+.notifications-page { padding-top: 24px; padding-bottom: 32px; max-width: 760px; }
+.notifications-page__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.notifications-page__head h1 { margin: 0; }
+.notification-list { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 8px; }
+.notification { position: relative; display: grid; gap: 4px; width: 100%; text-align: left; padding: 14px 16px 14px 28px; background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius); font: inherit; color: inherit; cursor: pointer; }
+.notification:hover { border-color: var(--color-teal); }
+.notification.is-unread { background: #f0fbfa; border-color: #b7e6e3; }
+.notification__dot { position: absolute; left: 11px; top: 21px; width: 8px; height: 8px; border-radius: 50%; background: var(--color-teal); }
+.notification__title { font-weight: 700; color: var(--color-navy); }
+.notification__body { white-space: pre-line; overflow-wrap: anywhere; font-size: 0.95rem; }
+.checkbox .field__hint { display: block; margin-top: 2px; }
 
 .footer { background: var(--color-navy); color: #cbd5e1; padding: 40px 0 24px; }
 .footer .logo { color: var(--color-white); }

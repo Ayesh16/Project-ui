@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import { useAuth, useLogout } from '../hooks/useAuth.js';
+import { useUnreadCount } from '../hooks/useNotifications.js';
 import { PERMISSIONS } from '../config/options.js';
 
 // The frame around every page: header, the page itself (<Outlet />), footer.
@@ -53,6 +54,7 @@ function Header() {
   }, [pathname]);
 
   const isLister = can(PERMISSIONS.PROPERTY_MANAGE_OWN);
+  const unread = useUnreadCount(); // the same cached query as the bell: one request, not two
 
   return (
     <header className="header">
@@ -65,6 +67,10 @@ function Header() {
           onClick={() => setMenuOpen((o) => !o)}
         >
           {menuOpen ? 'Close' : 'Menu'}
+          {/* On phones the bell is inside the closed menu, so show the count here too. */}
+          {user && unread > 0 && !menuOpen && (
+            <span className="bell__count" aria-label={`${unread} unread notifications`}>{unread > 99 ? '99+' : unread}</span>
+          )}
         </button>
 
         <nav id="main-nav" className={`header__nav ${menuOpen ? 'is-open' : ''}`} aria-label="Main">
@@ -74,6 +80,7 @@ function Header() {
           <div className="header__account">
             {user ? (
               <>
+                <NotificationsLink />
                 <NavLink to={isLister ? '/portal' : '/account'}>
                   {isLister ? 'My portal' : 'My account'}
                 </NavLink>
@@ -95,6 +102,25 @@ function Header() {
         </nav>
       </div>
     </header>
+  );
+}
+
+// A bell with the number of unread notifications. The number is also in the
+// link's accessible name, so screen readers say "Notifications, 3 unread".
+function NotificationsLink() {
+  const count = useUnreadCount();
+  const shown = count > 99 ? '99+' : count;
+  return (
+    <NavLink to="/notifications" className="bell" aria-label={count ? `Notifications, ${count} unread` : 'Notifications'}>
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M12 3a6 6 0 0 0-6 6v3.6L4.3 16a1 1 0 0 0 .9 1.5h13.6a1 1 0 0 0 .9-1.5L18 12.6V9a6 6 0 0 0-6-6Zm-2 16a2 2 0 0 0 4 0Z"
+          fill="currentColor"
+        />
+      </svg>
+      <span className="bell__label">Notifications</span>
+      {count > 0 && <span className="bell__count" aria-hidden="true">{shown}</span>}
+    </NavLink>
   );
 }
 
