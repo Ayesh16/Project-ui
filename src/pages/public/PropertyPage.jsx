@@ -1,5 +1,8 @@
+import { useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router';
 import FavouriteButton from '../../components/FavouriteButton.jsx';
+import ReportForm from '../../sections/ReportForm.jsx';
+import { useAuth } from '../../hooks/useAuth.js';
 import { PropertyGrid } from '../../components/PropertyCard.jsx';
 import { EmptyState, ErrorState, Loading } from '../../components/States.jsx';
 import Gallery from '../../sections/Gallery.jsx';
@@ -7,7 +10,7 @@ import EnquiryForm from '../../sections/EnquiryForm.jsx';
 import { useProperty, useSimilarProperties } from '../../hooks/useProperties.js';
 import { useDocumentTitle } from '../../hooks/useDocumentTitle.js';
 import {
-  AMENITY_LABELS, CATEGORY_LABELS, FACING_LABELS, FURNISHING_LABELS, LISTER_ROLE_LABELS, PROPERTY_STATUS_LABELS,
+  AMENITY_LABELS, CATEGORY_LABELS, FACING_LABELS, FURNISHING_LABELS, LISTER_ROLE_LABELS, PERMISSIONS, PROPERTY_STATUS_LABELS,
 } from '../../config/options.js';
 import { formatArea, formatDate, formatPrice, formatPriceShort, label } from '../../utils/format.js';
 
@@ -103,11 +106,36 @@ export default function PropertyPage() {
           <p className="small muted safety-note">
             Never pay a token amount before visiting the property and verifying the documents.
           </p>
+          {isLive && <ReportListing property={property} />}
         </aside>
       </div>
 
       {isLive && <Similar property={property} />}
     </div>
+  );
+}
+
+// "Report this listing" (BR-14). Visitors are asked to log in first; staff
+// don't report through the website (they moderate directly).
+function ReportListing({ property }) {
+  const { user, isLoading, can } = useAuth();
+  const location = useLocation();
+  const [open, setOpen] = useState(false);
+
+  if (isLoading) return null;
+  if (!user) {
+    return (
+      <p className="small report-link">
+        <Link to="/login" state={{ from: location.pathname, reason: 'Log in to report a listing.' }}>Report this listing</Link>
+      </p>
+    );
+  }
+  if (!can(PERMISSIONS.REPORT_CREATE)) return null;
+  if (open) return <ReportForm about="listing" target={{ propertyId: property.id }} onClose={() => setOpen(false)} />;
+  return (
+    <p className="small report-link">
+      <button type="button" className="link-button" onClick={() => setOpen(true)}>Report this listing</button>
+    </p>
   );
 }
 

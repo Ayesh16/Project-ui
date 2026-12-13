@@ -296,6 +296,16 @@ legend { font-weight: 600; font-size: 0.9rem; margin-bottom: 4px; padding: 0; }
 .enquiry--sent { border-color: var(--color-teal); background: #f0fbfa; }
 .safety-note { padding: 0 4px; }
 
+/* Report a listing or a buyer */
+.report-link { padding: 0 4px; margin: 4px 0 0; }
+.report-link .link-button { color: var(--color-muted); }
+.report { background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius); padding: 16px; margin: 12px 0 0; }
+.report h3 { font-size: 1rem; margin-bottom: 10px; }
+.report h3:focus { outline: none; }
+.report textarea { width: 100%; }
+.report--sent { border-color: var(--color-teal); background: #f0fbfa; }
+.report__buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+
 /* ── Auth pages ─────────────────────────────────────────────────────────── */
 .auth-page { display: flex; justify-content: center; padding: 32px var(--margin); }
 .auth-card { width: 100%; max-width: 420px; background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius); padding: 28px 24px; box-shadow: var(--shadow); }

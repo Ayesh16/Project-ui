@@ -1,4 +1,6 @@
+import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
+import ReportForm from '../../sections/ReportForm.jsx';
 import Pagination from '../../components/Pagination.jsx';
 import { EmptyState, ErrorState, Loading } from '../../components/States.jsx';
 import { useReceivedEnquiries, useUpdateEnquiryStatus } from '../../hooks/usePortal.js';
@@ -84,6 +86,7 @@ export default function InboxPage() {
 
 function ReceivedEnquiry({ enquiry }) {
   const update = useUpdateEnquiryStatus();
+  const [reporting, setReporting] = useState(false);
   const { contact, property: p, status } = enquiry;
   const setStatus = (next) => update.mutate({ id: enquiry.id, status: next });
 
@@ -126,6 +129,14 @@ function ReceivedEnquiry({ enquiry }) {
           </div>
         )}
         {update.error && <p className="field__error" role="alert">{update.error.message}</p>}
+
+        {reporting ? (
+          <ReportForm about="buyer" target={{ enquiryId: enquiry.id }} onClose={() => setReporting(false)} />
+        ) : (
+          <p className="small report-link">
+            <button type="button" className="link-button" onClick={() => setReporting(true)}>Report this buyer</button>
+          </p>
+        )}
       </div>
     </li>
   );

@@ -98,6 +98,24 @@ export const PERMISSIONS = {
   PROPERTY_CREATE: 'property:create',
   PROPERTY_MANAGE_OWN: 'property:manage_own',
   ENQUIRY_MANAGE_RECEIVED: 'enquiry:manage_received',
+  REPORT_CREATE: 'report:create',
+};
+
+// Reasons for reporting (keep the keys in step with estatehub-server/src/config/report.js).
+export const LISTING_REPORT_REASONS = {
+  fraud: 'Fraud or scam (for example, asks for money before a visit)',
+  wrong_details: 'Wrong price, location or details',
+  not_available: 'Already sold or not available',
+  duplicate: 'Duplicate of another listing',
+  wrong_photos: 'Photos are not of this property',
+  offensive: 'Offensive or inappropriate content',
+  other: 'Something else',
+};
+export const BUYER_REPORT_REASONS = {
+  spam: 'Spam or advertising',
+  abusive: 'Abusive or threatening messages',
+  fraud: 'Fraud or scam',
+  other: 'Something else',
 };
 
 // ── Listing rules: keep in step with estatehub-server/src/config/property.js ──
