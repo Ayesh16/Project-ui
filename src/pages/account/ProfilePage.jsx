@@ -3,10 +3,21 @@ import Field, { FormError } from '../../components/Field.jsx';
 import { useAuth, useUpdateProfile } from '../../hooks/useAuth.js';
 import { useDocumentTitle } from '../../hooks/useDocumentTitle.js';
 import { formatDate } from '../../utils/format.js';
+import CloseAccount from './CloseAccount.jsx';
 
-// FR-033: buyers update the fields they are allowed to change.
+// FR-033: buyers update the fields they are allowed to change; FR-036: and can
+// close their account, in a separate section below.
 export default function ProfilePage() {
   useDocumentTitle('Profile');
+  return (
+    <>
+      <ProfileForm />
+      <CloseAccount />
+    </>
+  );
+}
+
+function ProfileForm() {
   const { user } = useAuth();
   const update = useUpdateProfile();
   const [form, setForm] = useState({

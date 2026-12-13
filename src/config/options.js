@@ -82,6 +82,7 @@ export const PROPERTY_STATUS_LABELS = {
   expired: 'Expired',
   sold: 'Sold',
   removed: 'Removed',
+  withdrawn: 'Withdrawn',
 };
 
 // How the lister sees the same enquiry statuses.
@@ -99,6 +100,18 @@ export const PERMISSIONS = {
   PROPERTY_MANAGE_OWN: 'property:manage_own',
   ENQUIRY_MANAGE_RECEIVED: 'enquiry:manage_received',
   REPORT_CREATE: 'report:create',
+  ACCOUNT_CLOSE_OWN: 'account:close_own',
+};
+
+// "Why are you leaving?" (optional). Keys match estatehub-server/src/config/account.js.
+// Which ones are offered depends on the role: a buyer hasn't sold a property.
+export const CLOSURE_REASONS = {
+  found_property: { label: 'I found a property', roles: ['buyer'] },
+  sold_property: { label: 'I sold my property, or stopped selling', roles: ['owner', 'agent'] },
+  not_useful: { label: "EstateHub wasn't useful to me" },
+  too_many_messages: { label: 'I get too many messages or emails' },
+  privacy: { label: "I'm worried about my privacy" },
+  other: { label: 'Another reason' },
 };
 
 // Reasons for reporting (keep the keys in step with estatehub-server/src/config/report.js).

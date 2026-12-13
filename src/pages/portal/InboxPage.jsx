@@ -89,6 +89,9 @@ function ReceivedEnquiry({ enquiry }) {
   const [reporting, setReporting] = useState(false);
   const { contact, property: p, status } = enquiry;
   const setStatus = (next) => update.mutate({ id: enquiry.id, status: next });
+  // A buyer who closed their account leaves an anonymised enquiry: no email,
+  // no message, nobody left to contact or report.
+  const buyerGone = !contact.email;
 
   return (
     <li className={`enquiry-item received ${status === 'new' ? 'received--new' : ''}`}>
@@ -113,7 +116,9 @@ function ReceivedEnquiry({ enquiry }) {
         <div className="received__contact">
           <strong>{contact.name}</strong>
           {contact.phone && <a href={`tel:+91${contact.phone}`}>{contact.phone}</a>}
-          <a href={`mailto:${contact.email}?subject=${encodeURIComponent(`Your enquiry ${enquiry.reference} on EstateHub`)}`}>{contact.email}</a>
+          {contact.email && (
+            <a href={`mailto:${contact.email}?subject=${encodeURIComponent(`Your enquiry ${enquiry.reference} on EstateHub`)}`}>{contact.email}</a>
+          )}
         </div>
 
         {status !== 'closed' && (
@@ -130,7 +135,7 @@ function ReceivedEnquiry({ enquiry }) {
         )}
         {update.error && <p className="field__error" role="alert">{update.error.message}</p>}
 
-        {reporting ? (
+        {buyerGone ? null : reporting ? (
           <ReportForm about="buyer" target={{ enquiryId: enquiry.id }} onClose={() => setReporting(false)} />
         ) : (
           <p className="small report-link">

@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useNavigate } from 'react-router';
 import { api } from '../services/api.js';
 
 // Who is logged in?
@@ -85,6 +86,32 @@ export function useResetPassword() {
   return useMutation({
     mutationFn: ({ token, password }) => api('/auth/reset-password', { method: 'POST', body: { token, password } }),
     onSuccess: () => setIdentity(null),
+  });
+}
+
+// Account closure (FR-036). The summary says what closing would affect; it is
+// only fetched once the person opens the "Close account" form.
+export function useClosureSummary(enabled) {
+  return useQuery({
+    queryKey: ['account', 'closure'],
+    queryFn: async () => (await api('/users/me/closure')).data.summary,
+    enabled,
+    staleTime: 0, // always fresh: the person is about to make a final decision
+  });
+}
+
+// On success the server has ended the session. We go to the goodbye page
+// FIRST and only then forget the user: in the other order, the page they are
+// on (which needs a login) would redirect to /login before we could leave.
+export function useCloseAccount() {
+  const setIdentity = useSetIdentity();
+  const navigate = useNavigate();
+  return useMutation({
+    mutationFn: (body) => api('/users/me/close', { method: 'POST', body }),
+    onSuccess: () => {
+      navigate('/account-closed', { replace: true });
+      setIdentity(null);
+    },
   });
 }
 

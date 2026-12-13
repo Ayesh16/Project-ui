@@ -9,6 +9,7 @@ import LoginPage from './pages/auth/LoginPage.jsx';
 import RegisterPage from './pages/auth/RegisterPage.jsx';
 import ForgotPasswordPage from './pages/auth/ForgotPasswordPage.jsx';
 import ResetPasswordPage from './pages/auth/ResetPasswordPage.jsx';
+import AccountClosedPage from './pages/auth/AccountClosedPage.jsx';
 import AccountLayout from './pages/account/AccountLayout.jsx';
 import FavouritesPage from './pages/account/FavouritesPage.jsx';
 import EnquiriesPage from './pages/account/EnquiriesPage.jsx';
@@ -35,6 +36,7 @@ export default function App() {
         <Route path="register" element={<RegisterPage />} />
         <Route path="forgot-password" element={<ForgotPasswordPage />} />
         <Route path="reset-password" element={<ResetPasswordPage />} />
+        <Route path="account-closed" element={<AccountClosedPage />} />
 
         <Route element={<RequireAuth />}>
           <Route path="notifications" element={<NotificationsPage />} />
