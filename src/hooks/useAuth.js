@@ -72,6 +72,22 @@ export function useLogout() {
   });
 }
 
+// Password reset. Neither call logs anyone in, so the identity cache is left alone
+// except after a successful reset: the server ends every session, this one included.
+export function useForgotPassword() {
+  return useMutation({
+    mutationFn: ({ email }) => api('/auth/forgot-password', { method: 'POST', body: { email } }),
+  });
+}
+
+export function useResetPassword() {
+  const setIdentity = useSetIdentity();
+  return useMutation({
+    mutationFn: ({ token, password }) => api('/auth/reset-password', { method: 'POST', body: { token, password } }),
+    onSuccess: () => setIdentity(null),
+  });
+}
+
 export function useUpdateProfile() {
   const queryClient = useQueryClient();
   return useMutation({

@@ -39,7 +39,11 @@ export default function LoginPage() {
     <div className="auth-page">
       <form className="auth-card" onSubmit={onSubmit} noValidate>
         <h1>Log in</h1>
-        {location.state?.reason && <p className="alert alert--info">{location.state.reason}</p>}
+        {location.state?.reason && (
+          <p className={`alert ${location.state.success ? 'alert--success' : 'alert--info'}`} role="status">
+            {location.state.reason}
+          </p>
+        )}
 
         <Field label="Email" error={errors.email}>
           {(props) => <input {...props} type="email" autoComplete="email" required value={form.email} onChange={set('email')} />}
@@ -47,6 +51,7 @@ export default function LoginPage() {
         <Field label="Password" error={errors.password}>
           {(props) => <input {...props} type="password" autoComplete="current-password" required value={form.password} onChange={set('password')} />}
         </Field>
+        <p className="small forgot-link"><Link to="/forgot-password">Forgot password?</Link></p>
 
         {/* Wrong email or password, rate limit, suspended account... */}
         {login.error && !Object.keys(errors).length && <FormError error={login.error} />}
@@ -54,7 +59,6 @@ export default function LoginPage() {
         <button className="btn btn--primary btn--block" type="submit" disabled={login.isPending}>
           {login.isPending ? 'Logging in…' : 'Log in'}
         </button>
-        <p className="muted small">Forgot your password? Password reset is coming soon; please contact support meanwhile.</p>
         <p>
           New to EstateHub? <Link to="/register" state={location.state}>Create an account</Link>
         </p>

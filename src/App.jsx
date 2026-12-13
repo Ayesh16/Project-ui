@@ -7,6 +7,8 @@ import PropertyPage from './pages/public/PropertyPage.jsx';
 import NotFoundPage from './pages/public/NotFoundPage.jsx';
 import LoginPage from './pages/auth/LoginPage.jsx';
 import RegisterPage from './pages/auth/RegisterPage.jsx';
+import ForgotPasswordPage from './pages/auth/ForgotPasswordPage.jsx';
+import ResetPasswordPage from './pages/auth/ResetPasswordPage.jsx';
 import AccountLayout from './pages/account/AccountLayout.jsx';
 import FavouritesPage from './pages/account/FavouritesPage.jsx';
 import EnquiriesPage from './pages/account/EnquiriesPage.jsx';
@@ -30,6 +32,8 @@ export default function App() {
         <Route path="properties/:id" element={<PropertyPage />} />
         <Route path="login" element={<LoginPage />} />
         <Route path="register" element={<RegisterPage />} />
+        <Route path="forgot-password" element={<ForgotPasswordPage />} />
+        <Route path="reset-password" element={<ResetPasswordPage />} />
 
         <Route element={<RequireAuth />}>
           <Route path="account" element={<AccountLayout />}>
